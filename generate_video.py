@@ -15,7 +15,7 @@ import argparse
 import asyncio
 import json
 import math
-import random
+import random 
 import shutil
 import subprocess
 import sys
@@ -102,6 +102,7 @@ def fetch_image(prompt: str, out_path: Path, width=CANVAS_W, height=CANVAS_H, re
     url = f"https://image.pollinations.ai/prompt/{quote(styled_prompt)}?width={width}&height={height}&seed={seed}&nologo=true"
 
     last_err = None
+
     for attempt in range(1, retries + 1):
         try:
             print("  [image] requesting image...")
@@ -122,6 +123,7 @@ def fetch_image(prompt: str, out_path: Path, width=CANVAS_W, height=CANVAS_H, re
             last_err = str(e)
 
         print(f"  [image] attempt {attempt} failed: {last_err}")
+
         if attempt < retries:
             time.sleep(45)
 
