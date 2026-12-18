@@ -99,26 +99,33 @@ def synthesize_narration(text: str, voice: str, out_mp3: Path):
 def fetch_image(prompt: str, out_path: Path, width=CANVAS_W, height=CANVAS_H, retries=4):
     seed = random.randint(1, 999_999)
     styled_prompt = f"{prompt}{ANIME_STYLE_SUFFIX}"
-    url = (f"{POLLINATIONS_BASE}/{quote(styled_prompt)}?width={width}&height={height}"
-           f"&seed={seed}&nologo=true&model=flux-anime")
-    fallback_url = (f"{POLLINATIONS_BASE}/{quote(styled_prompt)}?width={width}&height={height}"
-                     f"&seed={seed}&nologo=true")
+    url = f"https://image.pollinations.ai/prompt/{quote(styled_prompt)}?width={width}&height={height}&seed={seed}&nologo=true"
+
     last_err = None
     for attempt in range(1, retries + 1):
         try:
-            try_url = url if attempt <= retries - 1 else fallback_url
-            resp = requests.get(try_url, timeout=120)
+            print("  [image] requesting image...")
+            resp = requests.get(url, timeout=120)
             resp.raise_for_status()
+
+            if "image" not in resp.headers.get("Content-Type", ""):
+                raise RuntimeError("The image service did not return an image.")
+
             out_path.write_bytes(resp.content)
+
             if out_path.stat().st_size > 5000:
                 return
-            last_err = "image response too small"
-        except Exception as e:  # noqa: BLE001
-            last_err = str(e)
-        print(f"  [image] attempt {attempt} failed ({last_err}), retrying...")
-        time.sleep(3 * attempt)
-    raise RuntimeError(f"Failed to fetch image for prompt {prompt!r}: {last_err}")
 
+            last_err = "image response too small"
+
+        except Exception as e:
+            last_err = str(e)
+
+        print(f"  [image] attempt {attempt} failed: {last_err}")
+        if attempt < retries:
+            time.sleep(45)
+
+    raise RuntimeError(f"Failed to fetch image for prompt {prompt!r}: {last_err}")
 
 def run(cmd, **kwargs):
     result = subprocess.run(cmd, capture_output=True, text=True, **kwargs)
