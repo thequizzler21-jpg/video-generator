@@ -1,28 +1,42 @@
-Title: IN THIS WORLD, APES ARE FORBIDDEN
-Genre: Comedy / Drama / Mystery Style: Roblox roleplay cinematic Length: Approximately 2–3 minutes
-Scene breakdown
-Scene 1 – The World (0:00–0:20)
-* A peaceful Roblox city where humans and animals live together.  
-* Narrator: "In this world, apes are considered the lowest class."  
-* Introduce our main character, the monkey, walking through the city.  
-* People stare, laugh, and point at him.  
-Scene 2 – The Humiliation (0:20–0:45)
-* The monkey tries to enter a fancy restaurant.  
-* The security guard blocks his way.  
-* Guard: "Sorry, monkeys aren't allowed in here."  
-* Monkey: "But I'm literally just trying to eat."  
-Scene 3 – The Discovery (0:45–1:15)
-* The monkey finds a mysterious golden card on the ground.  
-* It has a strange symbol on it.  
-* He picks it up, and a secret message appears.  
-* Narrator: "What he didn't know was that this card would change everything."  
-Scene 4 – The Secret (1:15–1:50)
-* The monkey discovers a secret underground facility.  
-* Inside, he finds evidence that apes were once the rulers of the entire world.  
-* He realizes the humans have been hiding the truth.  
-Scene 5 – The Twist (1:50–2:30)
-* The monkey confronts the city's leader.  
-* Leader: "You were never supposed to find that."  
-* Monkey: "Then I guess you should've hidden it better."  
-* Cut to black.  
-* Text: "TO BE CONTINUED..."
+VOICE: en-US-GuyNeural
+
+---
+IMAGE: Cinematic Roblox-style peaceful city, humans and animals walking together, colorful buildings, a small monkey character walking alone through the crowded streets, wide establishing shot.
+
+Narrator: In this world, humans and animals live together. The city looks peaceful, almost perfect. But beneath the surface, there's a rule everyone knows. Apes are considered the lowest class. They're not respected, they're not welcomed, and most people believe they don't belong. This is the world our story takes place in. And this is the story of one monkey who was about to change everything.
+
+---
+IMAGE: Roblox-style monkey character standing outside an expensive elegant restaurant, suited security guard blocking the entrance, wealthy customers watching and laughing.
+
+Narrator: One afternoon, our monkey decided he wanted to do something completely normal. He wanted to eat at a fancy restaurant. But the moment he reached the entrance, a security guard stepped in front of him.
+
+Guard: Sorry, monkeys aren't allowed in here.
+
+Monkey: But I'm literally just trying to eat.
+
+Narrator: People inside started laughing. The monkey looked around, embarrassed. He hadn't done anything wrong. He just wanted to be treated like everyone else.
+
+---
+IMAGE: Golden mysterious card lying on a Roblox city sidewalk, glowing strange symbol, monkey picking it up, cinematic golden lighting.
+
+Narrator: As he walked away, something shiny caught his eye. Lying on the ground was a mysterious golden card. It had a strange symbol engraved on it. The monkey picked it up, and suddenly, a hidden message appeared. It showed the location of something beneath the city. He had no idea what he had just discovered.
+
+---
+IMAGE: Secret underground Roblox laboratory, enormous ancient screens showing apes ruling the world, mysterious documents, glowing computers, dramatic cinematic atmosphere.
+
+Narrator: Following the message, the monkey discovered a secret underground facility. Inside, he found something unbelievable. Old records, photographs, and videos revealed that apes had once ruled the entire world. They had built the civilization everyone now lived in. But somewhere along the way, humans had taken control and erased the truth from history. The monkey finally understood. His entire life had been built around a lie.
+
+---
+IMAGE: Roblox monkey confronting a powerful human city leader in a luxurious office overlooking the city, dramatic cinematic lighting, intense face-to-face composition.
+
+Narrator: The monkey knew he couldn't keep this secret forever. So he went straight to the city's leader. The leader looked shocked when he saw the golden card.
+
+Leader: You were never supposed to find that.
+
+Monkey: Then I guess you should've hidden it better.
+
+Narrator: For the first time, the truth was about to come out. But the city wasn't ready for what happened next.
+
+Cut to black.
+
+TO BE CONTINUED...
