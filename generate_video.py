@@ -319,7 +319,11 @@ def render_scene(background: Image.Image, rig: CharacterRig, mouth_cues, blink_s
         "-c:a", "aac", "-shortest",
         str(out_path), "-loglevel", "error",
     ]
-    proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE)
+    proc = subprocess.Popen(
+    ffmpeg_cmd,
+    stdin=subprocess.PIPE,
+    stderr=subprocess.PIPE
+)
 
     bg_rgba = background.convert("RGBA")
 
@@ -336,12 +340,15 @@ def render_scene(background: Image.Image, rig: CharacterRig, mouth_cues, blink_s
 
         proc.stdin.write(frame.convert("RGB").tobytes())
 
-    proc.stdin.close()
+    try:
+        proc.stdin.close()
+    except BrokenPipeError:
+        pass
+
     proc.wait()
+
     if proc.returncode != 0:
         raise RuntimeError(f"ffmpeg frame encoding failed for {out_path}")
-
-
 def concat_clips(clip_paths, out_path: Path, workdir: Path):
     list_file = workdir / "concat_list.txt"
     list_file.write_text(
