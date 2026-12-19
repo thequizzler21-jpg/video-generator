@@ -320,35 +320,43 @@ def render_scene(background: Image.Image, rig: CharacterRig, mouth_cues, blink_s
         str(out_path), "-loglevel", "error",
     ]
     proc = subprocess.Popen(
-    ffmpeg_cmd,
-    stdin=subprocess.PIPE,
-    stderr=subprocess.PIPE
-)
+        ffmpeg_cmd,
+        stdin=subprocess.PIPE,
+        stderr=subprocess.PIPE
+    )
 
     bg_rgba = background.convert("RGBA")
 
-    for i in range(total_frames):
-        t = i / fps
-        mouth_state = mouth_state_at(mouth_cues, t) if mouth_cues else "closed"
-        eyes_state = "closed" if is_blinking(blink_schedule, t) else "open"
-        arm_state = arm_state_at(gesture_schedule, t)
-        char_img = resized_cache[(eyes_state, mouth_state, arm_state)]
-
-        bob = int(5 * math.sin(2 * math.pi * t / 2.6))
-        frame = bg_rgba.copy()
-        frame.alpha_composite(char_img, (anchor_x, anchor_y + bob))
-
-        proc.stdin.write(frame.convert("RGB").tobytes())
-
+    
     try:
-        proc.stdin.close()
+        for i in range(total_frames):
+            t = i / fps
+            mouth_state = mouth_state_at(mouth_cues, t) if mouth_cues else "closed"
+            eyes_state = "closed" if is_blinking(blink_schedule, t) else "open"
+            arm_state = arm_state_at(gesture_schedule, t)
+            char_img = resized_cache[(eyes_state, mouth_state, arm_state)]
+
+            bob = int(5 * math.sin(2 * math.pi * t / 2.6))
+            frame = bg_rgba.copy()
+            frame.alpha_composite(char_img, (anchor_x, anchor_y + bob))
+
+            proc.stdin.write(frame.convert("RGB").tobytes())
+
     except BrokenPipeError:
         pass
 
+    finally:
+        if proc.stdin and not proc.stdin.closed:
+            proc.stdin.close()
+
+    stderr_output = proc.stderr.read().decode("utf-8", errors="replace") if proc.stderr else ""
     proc.wait()
 
     if proc.returncode != 0:
-        raise RuntimeError(f"ffmpeg frame encoding failed for {out_path}")
+        raise RuntimeError(
+            f"ffmpeg frame encoding failed for {out_path}:\n{stderr_output[-3000:]}"
+        )
+
 def concat_clips(clip_paths, out_path: Path, workdir: Path):
     list_file = workdir / "concat_list.txt"
     list_file.write_text(
